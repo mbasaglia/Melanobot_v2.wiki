@@ -20,6 +20,7 @@ Legend: <tt>**key**</tt> <tt>default value</tt> Description
 	* <tt>**debug**</tt> <tt>0</tt> If 1 shows some additional information on critical errors
 	* <tt>**string_format**</tt> <tt>ansi-utf8</tt> [Output string encoding](#user-content-string_format)
 	* <tt>**timestamp**</tt> <tt>%Y-%m-%d %T</tt> [timestamp format, empty => no timestamps](#user-content-logtimestamp)
+	* <tt>**logfile**</tt> File to use as log (Will still output to stdout as well)
 	* <tt>**verbosity**</tt> container for verbosity level
 		* <tt>[_log_type_](#user-content-log_type)</tt> <tt>2</tt> higher values => more log shown
 * **connections** Container for bot connections (REQUIRED)
