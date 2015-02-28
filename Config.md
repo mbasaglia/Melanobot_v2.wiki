@@ -1,3 +1,10 @@
+## Command Line
+The command line option <tt>**--config** _file_</tt> can be used to select a specific configuration file, otherwise the program tries to locate one.
+
+All configuration values can be overridden by command line options.
+
+Eg: <tt>melanobot --connections.irc.nick=OtherNick</tt>
+
 ## Supported file formats
 The config file can be in one of the following formats:
 * XML
@@ -10,6 +17,7 @@ For more details see http://www.boost.org/doc/libs/1_55_0/doc/html/boost_propert
 ## Keys
 Legend: <tt>**key**</tt> <tt>default value</tt> Description
 * **log** Container of the log settings
+	* <tt>**debug**</tt> <tt>0</tt> If 1 shows some additional information on critical errors
 	* <tt>**string_format**</tt> <tt>ansi-utf8</tt> [Output string encoding](#user-content-string_format)
 	* <tt>**timestamp**</tt> <tt>%Y-%m-%d %T</tt> [timestamp format, empty => no timestamps](#user-content-logtimestamp)
 	* <tt>**verbosity**</tt> container for verbosity level
