@@ -1,0 +1,52 @@
+## Supported file formats
+The config file can be in one of the following formats:
+* XML
+* JSON
+* INI
+* INFO
+
+For more details see http://www.boost.org/doc/libs/1_55_0/doc/html/boost_propertytree/parsers.html
+
+## Keys
+Legend: <tt>**key**</tt> <tt>default value</tt> Description
+* **log** Container of the log settings
+	* <tt>**string_format**</tt> <tt>ansi-utf8</tt> [Output string encoding](#user-content-string_format)
+	* <tt>**timestamp**</tt> <tt>%Y-%m-%d %T</tt> [timestamp format, empty => no timestamps](#user-content-logtimestamp)
+	* <tt>**verbosity**</tt> container for verbosity level
+		* <tt>[_log_type_](#user-content-log_type)</tt> <tt>2</tt> higher values => more log shown
+* **connections** Container for bot connections (REQUIRED)
+	* <tt>_name_ Connection block
+		* <tt>**protocol irc**</tt> Protocol name (REQUIRED)
+		* <tt>**nick**</tt> Bot nick (REQUIRED)
+		* <tt>**modes**</tt> [User modes](http://tools.ietf.org/html/rfc2812#section-3.1.5)
+		* <tt>**auth**</tt> IRC auth credentials
+			* <tt>**nick**</tt> <tt>same as **nick** above</tt> AUTH Nickname
+			* <tt>**password**</tt> AUTH password
+		* <tt>**string_format**</tt> <tt>irc</tt> [String encoding](#user-content-string_format)
+		* <tt>**server**</tt> Container for the server settings, can optionally have a value in the form _host:port_ (REQUIRED)
+			* <tt>**host**</tt> Host name/address for the IRC server
+			* <tt>**port**</tt> <tt>6667</tt> Port number
+			* <tt>**network**</tt> Network name (TODO)
+			* <tt>**password**</tt> Server password
+		* <tt>**buffer**</tt> Internal [buffer/flood control settings](http://tools.ietf.org/html/rfc2813#section-5.8), most likely no need to change these
+			* <tt>**timer_max**</tt> <tt>10</tt> Number of seconds for the user message timer
+			* <tt>**timer_penalty**</tt> <tt>2</tt> Number of penalty seconds for each message
+			* <tt>**max_length**</tt> <tt>510</tt> Maximum message length (Excluding \r\n)
+
+## Value Furmats
+### *.string_format
+* **utf8** Plain UTF-8
+* **ascii** Plain ASCII
+* **ansi-utf8** ANSI-formatted UTF-8
+* **ansi-ascii** ANSI-formatted ASCII
+* **irc** mIRC-style formatted UTF-8 (see https://github.com/myano/jenni/wiki/IRC-String-Formatting)
+
+### log.timestamp
+http://www.boost.org/doc/libs/1_55_0/doc/html/chrono/reference.html#chrono.reference.io.ios_state_hpp.sag.set_time_fmt
+
+### _log_type_
+* **irc** IRC connection messages
+* **dp** (TODO) Darkplaces connection messages
+* **std** (TODO) Standard input
+* **web** HTTP request messages
+* **sys** (System messages)
