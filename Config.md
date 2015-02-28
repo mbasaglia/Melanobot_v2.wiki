@@ -16,15 +16,15 @@ For more details see http://www.boost.org/doc/libs/1_55_0/doc/html/boost_propert
 
 ## Keys
 Legend: <tt>**key**</tt> <tt>default value</tt> Description
-* **log** Container of the log settings
+* <tt>**log**</tt> Container of the log settings
 	* <tt>**debug**</tt> <tt>0</tt> If 1 shows some additional information on critical errors
 	* <tt>**string_format**</tt> <tt>ansi-utf8</tt> [Output string encoding](#user-content-string_format)
 	* <tt>**timestamp**</tt> <tt>%Y-%m-%d %T</tt> [timestamp format, empty => no timestamps](#user-content-logtimestamp)
 	* <tt>**logfile**</tt> File to use as log (Will still output to stdout as well)
 	* <tt>**verbosity**</tt> container for verbosity level
 		* <tt>[_log_type_](#user-content-log_type)</tt> <tt>2</tt> higher values => more log shown
-* **connections** Container for bot connections (REQUIRED)
-	* <tt>_name_ Connection block
+* <tt>**connections**</tt> Container for bot connections (REQUIRED)
+	* <tt>_name_</tt> Connection block
 		* <tt>**protocol irc**</tt> Protocol name (REQUIRED)
 		* <tt>**nick**</tt> Bot nick (REQUIRED)
 		* <tt>**modes**</tt> [User modes](http://tools.ietf.org/html/rfc2812#section-3.1.5)
@@ -42,7 +42,7 @@ Legend: <tt>**key**</tt> <tt>default value</tt> Description
 			* <tt>**timer_penalty**</tt> <tt>2</tt> Number of penalty seconds for each message
 			* <tt>**max_length**</tt> <tt>510</tt> Maximum message length (Excluding \r\n)
 
-## Value Furmats
+## Value Formats
 ### *.string_format
 * **utf8** Plain UTF-8
 * **ascii** Plain ASCII
