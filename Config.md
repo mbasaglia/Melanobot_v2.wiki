@@ -27,6 +27,7 @@ Legend: <tt>**key**</tt> <tt>default value</tt> Description
 	* <tt>_name_</tt> Connection block
 		* <tt>**protocol irc**</tt> Protocol name (REQUIRED)
 		* <tt>**nick**</tt> Bot nick (REQUIRED)
+		* <tt>**channels**</tt> Channels to join (separated by spaces)
 		* <tt>**modes**</tt> [User modes](http://tools.ietf.org/html/rfc2812#section-3.1.5)
 		* <tt>**auth**</tt> IRC auth credentials
 			* <tt>**nick**</tt> <tt>same as **nick** above</tt> AUTH Nickname
