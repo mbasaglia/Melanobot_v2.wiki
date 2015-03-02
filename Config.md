@@ -42,6 +42,8 @@ Legend: <tt>**key**</tt> <tt>default value</tt> Description
 			* <tt>**timer_max**</tt> <tt>10</tt> Number of seconds for the user message timer
 			* <tt>**timer_penalty**</tt> <tt>2</tt> Number of penalty seconds for each message
 			* <tt>**max_length**</tt> <tt>510</tt> Maximum message length (Excluding \r\n)
+* <tt>**handlers**</tt> Container for message handlers
+	* <tt>_handler_name_</tt> [Handler definition](#user-content-handlers)
 
 ## Value Formats
 ### *.string_format
@@ -60,3 +62,23 @@ http://www.boost.org/doc/libs/1_55_0/doc/html/chrono/reference.html#chrono.refer
 * **std** (TODO) Standard input
 * **web** HTTP request messages
 * **sys** (System messages)
+
+## Handlers
+All handlers can have the key **type** with the type of the handler, if missing the handler name is used to find the proper type
+
+### SimpleAction
+This is a class of handlers which perform some kind of action if the trigger is sent on a message.
+
+Common keys: (Note that default values may be overridden by derived handlers) 
+
+* <tt>**connection**</tt> (REQUIRED) The name of the connection this handler belongs to
+* <tt>**trigger**</tt> String triggering the action, usually the default is a lower-case version of the action name.
+* <tt>**direct**</tt> <tt>1</tt> Whether the message should be explicitly sent to the bot 
+	(Eg: on IRC private message or starting with _BotNick:_)
+* <tt>**priority**</tt> <tt>0</tt> Message priority used for replies
+
+#### License
+Shows licensing information. To comply to the AGPL this **must be present in some form**.
+Also if you modify the bot sources you need to update **url** to point to the sources of your instance.
+
+* <tt>**url**</tt> <tt>https://github.com/mbasaglia/Melanobot_v2</tt> Web page with the bot soruces.
