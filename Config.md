@@ -92,10 +92,17 @@ By default it has an empty trigger and only allows direct messages, this can be 
 (TODO) channels.
 
 #### SearchVideoYoutube
-(Default trigger: **video**) Searcher for a video on Youtube.
+(Default trigger: **video**) Search for a video on Youtube.
 
 * <tt>**url**</tt> <tt>https://gdata.youtube.com/feeds/api/videos?alt=json&max-results=1</tt> Youtube API base URL.
 * <tt>**not_found**</tt> <tt>http://www.youtube.com/watch?v=oHg5SJYRHA0</tt> Response to give when the video has not been found.
 
 #### SearchImageGoogle
-(Default trigger: **image**) Searcher for an image on Google Images.
+(Default trigger: **image**) Search for an image on Google Images.
+
+### UrbanDictionary
+(Default trigger: **define**) Search for a term in Urban Dictionary.
+
+#### SearchWebSearx
+(Default trigger: **search**) Search for a web page with Searx.
+* <tt>**url**</tt> <tt>https://searx.me/<tt> Base Searx URL
