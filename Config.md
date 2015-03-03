@@ -84,7 +84,15 @@ Also if you modify the bot sources you need to update **url** to point to the so
 * <tt>**url**</tt> <tt>https://github.com/mbasaglia/Melanobot_v2</tt> Web page with the bot soruces.
 
 #### SearchVideo
-(Default trigger: video) Searcher for a video on Youtube
+(Default trigger: **video**) Searcher for a video on Youtube
 
 * <tt>**url**</tt> <tt>https://gdata.youtube.com/feeds/api/videos?alt=json&max-results=1</tt> Youtube API base URL.
 * <tt>**not_found**</tt> <tt>http://www.youtube.com/watch?v=oHg5SJYRHA0</tt> Response to give when the video has not been found.
+
+#### Group
+Simple group that share settings across handlers, it is meant to contain SimpleAction objects.
+Settings defined for the group will be copied over its elements (which can of course override them).
+
+By default it has an empty trigger and only allows direct messages, this can be changed to allow prefixed like "!" or the like.
+
+(TODO) channels.
