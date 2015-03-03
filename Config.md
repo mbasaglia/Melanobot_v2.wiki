@@ -64,7 +64,7 @@ http://www.boost.org/doc/libs/1_55_0/doc/html/chrono/reference.html#chrono.refer
 * **sys** (System messages)
 
 ## Handlers
-All handlers can have the key **type** with the type of the handler, if missing the handler name is used to find the proper type.
+All handlers can have the key **type** with the type of the handler, if missing the handler name is used to find the proper type (either way it's case insensitive).
 
 ### SimpleAction
 This is a class of handlers which perform some kind of action if the trigger is sent on a message.
