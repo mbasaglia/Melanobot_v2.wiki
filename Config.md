@@ -105,4 +105,4 @@ By default it has an empty trigger and only allows direct messages, this can be 
 
 #### SearchWebSearx
 (Default trigger: **search**) Search for a web page with Searx.
-* <tt>**url**</tt> <tt>https://searx.me/<tt> Base Searx URL
+* <tt>**url**</tt> <tt>https://searx.me/</tt> Base Searx URL
