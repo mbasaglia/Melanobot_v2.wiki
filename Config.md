@@ -64,7 +64,7 @@ http://www.boost.org/doc/libs/1_55_0/doc/html/chrono/reference.html#chrono.refer
 * **sys** (System messages)
 
 ## Handlers
-All handlers can have the key **type** with the type of the handler, if missing the handler name is used to find the proper type
+All handlers can have the key **type** with the type of the handler, if missing the handler name is used to find the proper type.
 
 ### SimpleAction
 This is a class of handlers which perform some kind of action if the trigger is sent on a message.
@@ -75,10 +75,16 @@ Common keys: (Note that default values may be overridden by derived handlers)
 * <tt>**trigger**</tt> String triggering the action, usually the default is a lower-case version of the action name.
 * <tt>**direct**</tt> <tt>1</tt> Whether the message should be explicitly sent to the bot 
 	(Eg: on IRC private message or starting with _BotNick:_)
-* <tt>**priority**</tt> <tt>0</tt> Message priority used for replies
+* <tt>**priority**</tt> <tt>0</tt> Message priority used for replies.
 
 #### License
 Shows licensing information. To comply to the AGPL this **must be present in some form**.
 Also if you modify the bot sources you need to update **url** to point to the sources of your instance.
 
 * <tt>**url**</tt> <tt>https://github.com/mbasaglia/Melanobot_v2</tt> Web page with the bot soruces.
+
+#### SearchVideo
+(Default trigger: video) Searcher for a video on Youtube
+
+* <tt>**url**</tt> <tt>https://gdata.youtube.com/feeds/api/videos?alt=json&max-results=1</tt> Youtube API base URL.
+* <tt>**not_found**</tt> <tt>http://www.youtube.com/watch?v=oHg5SJYRHA0</tt> Response to give when the video has not been found.
