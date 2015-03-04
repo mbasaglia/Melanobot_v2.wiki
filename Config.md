@@ -89,7 +89,7 @@ Settings defined for the group will be copied over its elements (which can of co
 
 By default it has an empty trigger and only allows direct messages, this can be changed to allow prefixed like "!" or the like.
 
-(TODO) channels.
+* <tt>**channels**</tt> A list of channels masks separated by commas or spaces, the wildcard * matches any sequence of characters and the string ! matches private messages.
 
 #### SearchVideoYoutube
 (Default trigger: **video**) Search for a video on Youtube.
