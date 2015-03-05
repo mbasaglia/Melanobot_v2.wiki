@@ -23,6 +23,10 @@ Legend: <tt>**key**</tt> <tt>default value</tt> Description
 	* <tt>**logfile**</tt> File to use as log (Will still output to stdout as well)
 	* <tt>**verbosity**</tt> container for verbosity level
 		* <tt>[_log_type_](#user-content-log_type)</tt> <tt>2</tt> higher values => more log shown
+* <tt>**services**</tt> Container for service set up
+	* <tt>**web**</tt> Web request service (loads automatically even if not defined here)
+		* <tt>**user_agent**</tt> Change the user agent string
+		* <tt>**redirects**</tt> <tt>3</tt> Maximum redirects to follor (-1 = infinite)
 * <tt>**connections**</tt> Container for bot connections (REQUIRED)
 	* <tt>_name_</tt> Connection block
 		* <tt>**protocol irc**</tt> Protocol name (REQUIRED)
