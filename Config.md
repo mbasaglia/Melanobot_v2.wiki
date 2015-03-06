@@ -70,6 +70,8 @@ http://www.boost.org/doc/libs/1_55_0/doc/html/chrono/reference.html#chrono.refer
 ## Handlers
 All handlers can have the key **type** with the type of the handler, if missing the handler name is used to find the proper type (either way it's case insensitive).
 
+* **auth** User authorization group required to trigger the handler
+
 ### SimpleAction
 This is a class of handlers which perform some kind of action if the trigger is sent on a message.
 
@@ -86,6 +88,20 @@ Shows licensing information. To comply to the AGPL this **must be present in som
 Also if you modify the bot sources you need to update **url** to point to the sources of your instance.
 
 * <tt>**url**</tt> <tt>https://github.com/mbasaglia/Melanobot_v2</tt> Web page with the bot soruces.
+
+#### Quit
+Instructs the bot to quit.
+
+* <tt>**message**</tt> <tt>Bye!</tt> Default quit message
+
+#### Nick
+Changes the bot nickname (intended to be used on IRC).
+
+#### Join
+Instructs the bot to join channels (intended to be used on IRC).
+
+#### Part
+Instructs the bot to part channels (intended to be used on IRC).
 
 #### Group
 Simple group that share settings across handlers, it is meant to contain SimpleAction objects.
@@ -104,9 +120,15 @@ By default it has an empty trigger and only allows direct messages, this can be 
 #### SearchImageGoogle
 (Default trigger: **image**) Search for an image on Google Images.
 
-### UrbanDictionary
+#### UrbanDictionary
 (Default trigger: **define**) Search for a term in Urban Dictionary.
 
 #### SearchWebSearx
 (Default trigger: **search**) Search for a web page with Searx.
 * <tt>**url**</tt> <tt>https://searx.me/</tt> Base Searx URL
+
+### IRC-Specific
+
+#### AcceptInvite
+
+Accepts an INVITE command to join a channel. To allow only on a specific connection, place it in a Group.
