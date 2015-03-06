@@ -42,6 +42,8 @@ Legend: <tt>**key**</tt> <tt>default value</tt> Description
 			* <tt>**port**</tt> <tt>6667</tt> Port number
 			* <tt>**network**</tt> Network name (TODO)
 			* <tt>**password**</tt> Server password
+		* <tt>**users**</tt> Container to add users to authorization groups
+			* <tt>_User_</tt> <tt>_Groups_</tt> Add _User_ (if it starts with "!", will check the logged-in name, with "@" the host name, otherwise the nick name) to _Groups_ (a list of identifiers separated by commas or spaces)
 		* <tt>**buffer**</tt> Internal [buffer/flood control settings](http://tools.ietf.org/html/rfc2813#section-5.8), most likely no need to change these
 			* <tt>**timer_max**</tt> <tt>10</tt> Number of seconds for the user message timer
 			* <tt>**timer_penalty**</tt> <tt>2</tt> Number of penalty seconds for each message
