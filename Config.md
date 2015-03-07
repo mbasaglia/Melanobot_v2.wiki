@@ -60,7 +60,7 @@ Legend: <tt>**key**</tt> <tt>default value</tt> Description
 * **irc** mIRC-style formatted UTF-8 (see https://github.com/myano/jenni/wiki/IRC-String-Formatting)
 
 ### log.timestamp
-http://www.boost.org/doc/libs/1_55_0/doc/html/chrono/reference.html#chrono.reference.io.ios_state_hpp.sag.set_time_fmt
+http://en.cppreference.com/w/cpp/io/manip/put_time
 
 ### _log_type_
 * **irc** IRC connection messages
@@ -132,5 +132,27 @@ By default it has an empty trigger and only allows direct messages, this can be 
 ### IRC-Specific
 
 #### AcceptInvite
-
 Accepts an INVITE command to join a channel. To allow only on a specific connection, place it in a Group.
+
+#### CtcpVersion
+Replies to CTCP VERSION.
+
+* <tt>**version**</tt> <tt>Melanobot:2.0:C++</tt>
+
+#### CtcpSource
+Replies to CTCP SOURCE. To comply to the AGPL this **must be present for irc connections**.
+Also if you modify the bot sources you need to update **url** to point to the sources of your instance.
+
+* <tt>**url**</tt> <tt>https://github.com/mbasaglia/Melanobot_v2</tt> Web page with the bot soruces.
+
+#### CtcpUserInfo
+Shows user-defined information.
+* <tt>**ctcp**</tt> <tt>USERINFO</tt> CTCP command to reply too (case insensitive)
+* <tt>**reply**</tt> Fixed string to be returned in replies
+
+#### CtcpPing
+Replies to CTCP PING.
+
+#### CtcpTime
+Replies to CTCP TIME.
+* <tt>**format**</tt> [timestamp format](#user-content-logtimestamp)
