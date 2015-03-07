@@ -73,17 +73,16 @@ http://en.cppreference.com/w/cpp/io/manip/put_time
 All handlers can have the key **type** with the type of the handler, if missing the handler name is used to find the proper type (either way it's case insensitive).
 
 * **auth** User authorization group required to trigger the handler
+* <tt>**priority**</tt> <tt>0</tt> Message priority used for replies.
 
 ### SimpleAction
 This is a class of handlers which perform some kind of action if the trigger is sent on a message.
 
 Common keys: (Note that default values may be overridden by derived handlers) 
 
-* <tt>**connection**</tt> (REQUIRED) The name of the connection this handler belongs to
 * <tt>**trigger**</tt> String triggering the action, usually the default is a lower-case version of the action name.
-* <tt>**direct**</tt> <tt>1</tt> Whether the message should be explicitly sent to the bot 
+* <tt>**direct**</tt> <tt>0</tt> Whether the message should be explicitly sent to the bot 
 	(Eg: on IRC private message or starting with _BotNick:_)
-* <tt>**priority**</tt> <tt>0</tt> Message priority used for replies.
 
 #### License
 Shows licensing information. To comply to the AGPL this **must be present in some form**.
@@ -112,6 +111,7 @@ Settings defined for the group will be copied over its elements (which can of co
 By default it has an empty trigger and only allows direct messages, this can be changed to allow prefixed like "!" or the like.
 
 * <tt>**channels**</tt> A list of channels masks separated by commas or spaces, the wildcard * matches any sequence of characters and the string ! matches private messages.
+* <tt>**connection**</tt> (REQUIRED) The name of the connection this handler belongs to
 
 #### SearchVideoYoutube
 (Default trigger: **video**) Search for a video on Youtube.
@@ -156,3 +156,18 @@ Replies to CTCP PING.
 #### CtcpTime
 Replies to CTCP TIME.
 * <tt>**format**</tt> [timestamp format](#user-content-logtimestamp)
+
+#### Whois330
+Uses an IRC 330 reply to detect authed users.
+(The server sends a 330 as a reply to WHOIS, which must be triggered by some other handler)
+
+#### WhoisCheckMe
+**SimpleAction** with default trigger **checkme**. Will ask the server for WHOIS on the message sender.
+
+#### QGetWhois/QSendWhois
+Automatic auth detection on QuakeNet.
+When someone joins a channel, the bot will ask Q for WHOIS on that user (Needs a Q account for the bot).
+When the bot joins a channel, it will ask Q for USERS on that channel (Requires +k or better on the channel).
+* <tt>**q_to**</tt> <tt>Q@CServe.quakenet.org</tt> name of the target to sends the commands to.
+* <tt>**q_from**</tt> <tt>Q</tt> name of the user to detect the messages.
+
