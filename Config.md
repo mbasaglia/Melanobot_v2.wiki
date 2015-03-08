@@ -19,7 +19,7 @@ Legend: <tt>**key**</tt> <tt>default value</tt> Description
 * <tt>**log**</tt> Container of the log settings
 	* <tt>**debug**</tt> <tt>0</tt> If 1 shows some additional information on critical errors
 	* <tt>**string_format**</tt> <tt>ansi-utf8</tt> [Output string encoding](#user-content-string_format)
-	* <tt>**timestamp**</tt> <tt>%Y-%m-%d %T</tt> [timestamp format](#user-content-logtimestamp), empty => no timestamps
+	* <tt>**timestamp**</tt> <tt>%Y-%m-%d %T</tt> [timestamp format](http://en.cppreference.com/w/cpp/io/manip/put_time), empty => no timestamps
 	* <tt>**logfile**</tt> File to use as log (Will still output to stdout as well)
 	* <tt>**verbosity**</tt> container for verbosity level
 		* <tt>[_log_type_](#user-content-log_type)</tt> <tt>2</tt> higher values => more log shown
@@ -51,7 +51,7 @@ Legend: <tt>**key**</tt> <tt>default value</tt> Description
 			* <tt>**timer_penalty**</tt> <tt>2</tt> Number of penalty seconds for each message
 			* <tt>**max_length**</tt> <tt>510</tt> Maximum message length (Excluding \r\n)
 * <tt>**handlers**</tt> Container for message handlers
-	* <tt>_handler_name_</tt> [Handler definition](#user-content-handlers)
+	* <tt>_handler_name_</tt> [[Handler definition|Config Handlers]]
 
 ## Value Formats
 ### *.string_format
@@ -61,115 +61,9 @@ Legend: <tt>**key**</tt> <tt>default value</tt> Description
 * **ansi-ascii** ANSI-formatted ASCII
 * **irc** mIRC-style formatted UTF-8 (see https://github.com/myano/jenni/wiki/IRC-String-Formatting)
 
-### log.timestamp
-http://en.cppreference.com/w/cpp/io/manip/put_time
-
 ### _log_type_
 * **irc** IRC connection messages
 * **dp** (TODO) Darkplaces connection messages
 * **std** (TODO) Standard input
 * **web** HTTP request messages
 * **sys** (System messages)
-
-## Handlers
-All handlers can have the key **type** with the type of the handler, if missing the handler name is used to find the proper type (either way it's case insensitive).
-
-* **auth** User authorization group required to trigger the handler
-* <tt>**priority**</tt> <tt>0</tt> Message priority used for replies.
-
-### SimpleAction
-This is a class of handlers which perform some kind of action if the trigger is sent on a message.
-
-Common keys: (Note that default values may be overridden by derived handlers) 
-
-* <tt>**trigger**</tt> String triggering the action, usually the default is a lower-case version of the action name.
-* <tt>**direct**</tt> <tt>0</tt> Whether the message should be explicitly sent to the bot 
-	(Eg: on IRC private message or starting with _BotNick:_)
-
-#### License
-Shows licensing information. To comply to the AGPL this **must be present in some form**.
-Also if you modify the bot sources you need to update **url** to point to the sources of your instance.
-
-* <tt>**url**</tt> <tt>https://github.com/mbasaglia/Melanobot_v2</tt> Web page with the bot soruces.
-
-#### Quit
-Instructs the bot to quit.
-
-* <tt>**message**</tt> <tt>Bye!</tt> Default quit message
-
-#### Nick
-Changes the bot nickname (intended to be used on IRC).
-
-#### Join
-Instructs the bot to join channels (intended to be used on IRC).
-
-#### Part
-Instructs the bot to part channels (intended to be used on IRC).
-
-#### Group
-Simple group that share settings across handlers, it is meant to contain SimpleAction objects.
-Settings defined for the group will be copied over its elements (which can of course override them).
-
-By default it has an empty trigger and only allows direct messages, this can be changed to allow prefixed like "!" or the like.
-
-* <tt>**channels**</tt> A list of channels masks separated by commas or spaces, the wildcard * matches any sequence of characters and the string ! matches private messages.
-* <tt>**connection**</tt> (REQUIRED) The name of the connection this handler belongs to
-
-#### SearchVideoYoutube
-(Default trigger: **video**) Search for a video on Youtube.
-
-* <tt>**url**</tt> <tt>https://gdata.youtube.com/feeds/api/videos?alt=json&max-results=1</tt> Youtube API base URL.
-* <tt>**not_found**</tt> <tt>http://www.youtube.com/watch?v=oHg5SJYRHA0</tt> Response to give when the video has not been found.
-
-#### SearchImageGoogle
-(Default trigger: **image**) Search for an image on Google Images.
-
-#### UrbanDictionary
-(Default trigger: **define**) Search for a term in Urban Dictionary.
-
-#### SearchWebSearx
-(Default trigger: **search**) Search for a web page with Searx.
-* <tt>**url**</tt> <tt>https://searx.me/</tt> Base Searx URL
-
-### IRC-Specific
-
-#### AcceptInvite
-Accepts an INVITE command to join a channel. To allow only on a specific connection, place it in a Group.
-
-#### CtcpVersion
-Replies to CTCP VERSION.
-
-* <tt>**version**</tt> <tt>Melanobot:2.0:C++</tt>
-
-#### CtcpSource
-Replies to CTCP SOURCE. To comply to the AGPL this **must be present for irc connections**.
-Also if you modify the bot sources you need to update **url** to point to the sources of your instance.
-
-* <tt>**url**</tt> <tt>https://github.com/mbasaglia/Melanobot_v2</tt> Web page with the bot soruces.
-
-#### CtcpUserInfo
-Shows user-defined information.
-* <tt>**ctcp**</tt> <tt>USERINFO</tt> CTCP command to reply too (case insensitive)
-* <tt>**reply**</tt> Fixed string to be returned in replies
-
-#### CtcpPing
-Replies to CTCP PING.
-
-#### CtcpTime
-Replies to CTCP TIME.
-* <tt>**format**</tt> [timestamp format](#user-content-logtimestamp)
-
-#### Whois330
-Uses an IRC 330 reply to detect authed users.
-(The server sends a 330 as a reply to WHOIS, which must be triggered by some other handler)
-
-#### WhoisCheckMe
-**SimpleAction** with default trigger **checkme**. Will ask the server for WHOIS on the message sender.
-
-#### QGetWhois/QSendWhois
-Automatic auth detection on QuakeNet.
-When someone joins a channel, the bot will ask Q for WHOIS on that user (Needs a Q account for the bot).
-When the bot joins a channel, it will ask Q for USERS on that channel (Requires +k or better on the channel).
-* <tt>**q_to**</tt> <tt>Q@CServe.quakenet.org</tt> name of the target to sends the commands to.
-* <tt>**q_from**</tt> <tt>Q</tt> name of the user to detect the messages.
-
