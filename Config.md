@@ -48,7 +48,8 @@ Legend: <tt>**key**</tt> <tt>default value</tt> Description
 			* <tt>_User_</tt> <tt>_Groups_</tt> Add _User_ (if it starts with "!", will check the logged-in name, with "@" the host name, otherwise the nick name) to _Groups_ (a list of identifiers separated by commas or spaces)
 		* <tt>**buffer**</tt> Internal [buffer/flood control settings](http://tools.ietf.org/html/rfc2813#section-5.8), most likely no need to change these
 			* <tt>**timer_max**</tt> <tt>10</tt> Number of seconds for the user message timer
-			* <tt>**timer_penalty**</tt> <tt>2</tt> Number of penalty seconds for each message
+			* <tt>**message_penalty**</tt> <tt>2</tt> Number of penalty seconds for each message
+			* <tt>**bytes_penalty**</tt> <tt>120</tt> An extra second of penalty is added after these many bytes are sent to the server
 			* <tt>**max_length**</tt> <tt>510</tt> Maximum message length (Excluding \r\n)
 * <tt>**handlers**</tt> Container for message handlers
 	* <tt>_handler_name_</tt> [[Handler definition|Config Handlers]]
