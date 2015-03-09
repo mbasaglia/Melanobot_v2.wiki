@@ -141,3 +141,10 @@ Jack Norris jokes. (Default trigger: **norris**)
 Draws My Little Pony ASCII art. (Default trigger: **render_pony**)
 
 * <tt>**path**</tt> Path to the rendered pony files (https://github.com/mbasaglia/ASCII-Pony/tree/master/rendered/irc)
+
+### AnswerQuestions
+Give sassy answers to any question. Will be triggered by messages ending in a question mark.
+
+* <tt>**firect**</tt> <tt>1</tt> Whether it shall be triggered only by direct messages
+
+
