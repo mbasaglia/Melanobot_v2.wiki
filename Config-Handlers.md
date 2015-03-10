@@ -15,7 +15,7 @@ Common keys: (Note that default values may be overridden by derived handlers)
 * <tt>**trigger**</tt> String triggering the action, usually the default is a lower-case version of the action name.
 * <tt>**direct**</tt> <tt>0</tt> Whether the message should be explicitly sent to the bot 
 	(Eg: on IRC private message or starting with _BotNick:_)
-
+* <tt>**public**</tt> <tt>1</tt> Whether replies should be public (visible to all users in the channel the request has been made) or private (only visible to the user who made the request)
 
 ### Group (SimpleAction)
 Simple group that share settings across handlers, it is meant to contain SimpleAction objects.
