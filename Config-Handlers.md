@@ -40,6 +40,12 @@ Shows the available handlers and how to use them to the users.
 
 It is strongly recommended to add this handler to allow the users to know how to use the bot.
 
+### Echo (SimpleAction)
+Repeats whatever the user said.
+
+### ServerHost (SimpleAction)
+Shows the server hostname (or IP address) and port number. On IRC connections, it'll also show the network name. (Default trigger: **server**)
+
 ## Administration
 
 ### Quit (SimpleAction)
