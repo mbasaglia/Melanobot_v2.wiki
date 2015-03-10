@@ -56,8 +56,21 @@ Instructs the bot to join channels (intended to be used on IRC).
 ### Part (SimpleAction)
 Instructs the bot to part channels (intended to be used on IRC).
 
-#### AcceptInvite
+### AcceptInvite
 Accepts a IRC INVITE command to join a channel. To allow only on a specific connection, place it in a Group.
+
+### AdminGroup (SimpleGroup)
+Manages a user group. It adds handlers to add and remove members of the group.
+
+* <tt>**group**</tt> Group to be managed
+* <tt>**auth**</tt> Permission level required to view the group members
+* <tt>**edit**</tt> <tt>_same as **auth**_</tt> Permission level required to edit the group
+* <tt>**ignore**</tt> Permission level at which addition/removal of that user is not performed
+
+### FilterGroup
+Discards all messages coming from a certain group.
+
+* <tt>**auth**</tt> Users with this authorization level will be ignored.
 
 ## Search
 
