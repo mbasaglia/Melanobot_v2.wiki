@@ -26,6 +26,7 @@ By default it has an empty trigger and only allows direct messages, this can be 
 * <tt>**channels**</tt> A list of channels masks separated by commas or spaces, the wildcard * matches any sequence of characters and the string ! matches private messages.
 * <tt>**connection**</tt> The name of the connection this handler belongs to (Will discard messages from all other connections)
 * <tt>**name**</tt> If present, it will show up in help
+* <tt>**help_group**</tt> See the Help handler for info
 
 ## Basic
 
@@ -39,6 +40,8 @@ Also if you modify the bot sources you need to update **url** to point to the so
 Shows the available handlers and how to use them to the users.
 
 It is strongly recommended to add this handler to allow the users to know how to use the bot.
+
+* <tt>**help_group**</tt> Shows help only for handlers in groups with a matching **help_group**
 
 ### Echo (SimpleAction)
 Repeats whatever the user said.
