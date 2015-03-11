@@ -70,6 +70,11 @@ Instructs the bot to quit.
 
 * <tt>**message**</tt> <tt>Bye!</tt> Default quit message
 
+### Reconnect (SimpleAction)
+Instructs the bot to reconnect.
+
+* <tt>**message**</tt> <tt>Reconnecting...</tt> Default quit message
+
 ### Nick (SimpleAction)
 Changes the bot nickname (intended to be used on IRC).
 
