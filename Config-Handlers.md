@@ -54,6 +54,15 @@ Shows one of the given items, at random.
 * <tt>**items**</tt> <tt>Heads, Tails</tt> List of items, separated by commas
 * <tt>**customizable**</tt> <tt>1</tt> Whether the user can provide their own list of items
 
+### Reply
+Fixed reply to a given message.
+
+* <tt>**trigger**</tt> (REQUIRED) Message that will trigger the reply
+* <tt>**reply**</tt> (REQUIRED) Reply to give;
+* <tt>**regex**</tt> <tt>0</tt> Whether **trigger** shall be treated as a regular expression. When this is enabled, _\n_ (where _n_ is a number) will be result in a sub-expression match from **trigger** and **\sender** is the name of the sender.
+* <tt>**case_sensitive**</tt> <tt>1</tt> If false, matching isn't case sensitive.
+* <tt>**direct**</tt> <tt>1</tt> Whether the message should be explicitly sent to the bot.
+
 ## Administration
 
 ### Quit (SimpleAction)
