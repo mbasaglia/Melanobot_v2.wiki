@@ -49,6 +49,11 @@ Repeats whatever the user said.
 ### ServerHost (SimpleAction)
 Shows the server hostname (or IP address) and port number. On IRC connections, it'll also show the network name. (Default trigger: **server**)
 
+### Cointoss (SimpleAction)
+Shows one of the given items, at random.
+* <tt>**items**</tt> <tt>Heads, Tails</tt> List of items, separated by commas
+* <tt>**customizable**</tt> <tt>1</tt> Whether the user can provide their own list of items
+
 ## Administration
 
 ### Quit (SimpleAction)
