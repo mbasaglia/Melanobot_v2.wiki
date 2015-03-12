@@ -118,8 +118,26 @@ Discards all messages coming from a certain group.
 (Default trigger: **search**) Search for a web page with Searx.
 * <tt>**url**</tt> <tt>https://searx.me/</tt> Base Searx URL
 
+## IRC Actions
+These handlers are activated by IRC actions (JOIN/PART etc).
+
+### IrcJoinMessage
+Triggered on JOIN.
+* <tt>**message**</tt> Message to be sent. It allows the following expansions:
+ * %channel : channel name
+ * %nick : nick of the user entering the channel
+ * %host : host name of the user entering the channel
+ * %name : logged-in name of the user entering the channel
+* <tt>**on_self**</tt> <tt>0</tt> If true, the handler is triggered when the bot enters the channel
+* <tt>**on_others**</tt> <tt>1</tt> If true, the handler is triggered when other users enter the channel
+
+Note at least one of **on_self** and **on_others** must be true and **message** cannot be empty
+
+
+
+
 ## IRC CTCP
-These are to be used for IRC connections to enable CTCP support
+These are to be used for IRC connections to enable CTCP support.
 
 ### CtcpVersion
 Replies to CTCP VERSION.
