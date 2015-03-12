@@ -131,10 +131,26 @@ Triggered on JOIN.
 * <tt>**on_self**</tt> <tt>0</tt> If true, the handler is triggered when the bot enters the channel
 * <tt>**on_others**</tt> <tt>1</tt> If true, the handler is triggered when other users enter the channel
 
-Note at least one of **on_self** and **on_others** must be true and **message** cannot be empty
+Note at least one of **on_self** and **on_others** must be true and **message** cannot be empty.
 
+### IrcKickMessage
+Triggered on KCK.
+* <tt>**message**</tt> Message to be sent. It allows the following expansions:
+ * %channel : channel name
+ * %kicker : nick of the user who triggered the kick
+ * %kicked : nick of victim of the kick
+ * %message : kick message
+* <tt>**on_self**</tt> <tt>0</tt> If true, the handler is triggered when the bot is the kicker
+* <tt>**on_others**</tt> <tt>1</tt> If true, the handler is triggered when the kicker is some other user
 
+Note at least one of **on_self** and **on_others** must be true and **message** cannot be empty.
 
+### IrcKickRejoin
+Joins after being kicked.
+* <tt>**message**</tt> Message sent when re-joining the channel (optional)
+ * %channel : channel name
+ * %kicker : nick of the user who triggered the kick
+ * %message : kick message
 
 ## IRC CTCP
 These are to be used for IRC connections to enable CTCP support.
